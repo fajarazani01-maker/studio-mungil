@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Studio Mungil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #FF9EBC; /* Soft pink */
+            --secondary: #A0E7E5; /* Mint green */
+            --accent: #FFD166; /* Warm yellow */
+            --dark: #4A4A4A; /* Dark gray for text */
+            --light: #FDFDFD; /* Off-white */
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Comic Neue', cursive;
+            color: var(--dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff7aa5;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #7ad8d5;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-actions i {
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-actions i:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Shop Layout */
+        .shop-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* Filters Sidebar */
+        .filters-sidebar {
+            width: 280px;
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .filter-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+        }
+
+        .price-range {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .price-inputs input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+        }
+
+        .size-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .size-option {
+            text-align: center;
+            padding: 8px 5px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .size-option:hover, .size-option.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover, .color-option.active {
+            border-color: var(--dark);
+            transform: scale(1.1);
+        }
+
+        /* Products Grid */
+        .products-section {
+            flex: 1;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .shop-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            background-color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .product-content {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .product-original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination-btn:hover, .pagination-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(255, 158, 188, 0.9), rgba(255, 158, 188, 0.9)), url('https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            border-radius: 0 30px 30px 0;
+            padding: 0 25px;
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .shop-container {
+                flex-direction: column;
+            }
+            
+            .filters-sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .shop-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 30px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-tshirt" style="font-size: 2rem; color: var(--primary);"></i>
+                <h1>Studio Mungil</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Shop Pre-loved Kids Fashion</h2>
+            <p>Discover adorable, gently-used clothing for your little ones at amazing prices</p>
+        </div>
+    </section>
+
+    <!-- Shop Content -->
+    <div class="container shop-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="category-baby">
+                        <label for="category-baby">Baby (0-24M)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="category-toddler">
+                        <label for="category-toddler">Toddler (2-4Y)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="category-kids">
+                        <label for="category-kids">Kids (5-8Y)</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="category-accessories">
+                        <label for="category-accessories">Accessories</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Price Range</h3>
+                <div class="price-range">
+                    <div class="price-inputs">
+                        <input type="number" placeholder="Min" id="price-min">
+                        <input type="number" placeholder="Max" id="price-max">
+                    </div>
+                    <button class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">Apply</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Size</h3>
+                <div class="size-options">
+                    <div class="size-option">0-3M</div>
+                    <div class="size-option">3-6M</div>
+                    <div class="size-option">6-12M</div>
+                    <div class="size-option">12-18M</div>
+                    <div class="size-option">18-24M</div>
+                    <div class="size-option">2T</div>
+                    <div class="size-option">3T</div>
+                    <div class="size-option">4T</div>
+                    <div class="size-option">5T</div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Color</h3>
+                <div class="color-options">
+                    <div class="color-option" style="background-color: #FF9EBC;" title="Pink"></div>
+                    <div class="color-option" style="background-color: #A0E7E5;" title="Mint"></div>
+                    <div class="color-option" style="background-color: #FFD166;" title="Yellow"></div>
+                    <div class="color-option" style="background-color: #B19CD9;" title="Purple"></div>
+                    <div class="color-option" style="background-color: #FFB6B9;" title="Coral"></div>
+                    <div class="color-option" style="background-color: #CAF0F8;" title="Light Blue"></div>
+                    <div class="color-option" style="background-color: #FFFFFF; border: 1px solid #eee;" title="White"></div>
+                    <div class="color-option" style="background-color: #000000;" title="Black"></div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Condition</h3>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="condition-new">
+                        <label for="condition-new">Like New</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="condition-gently">
+                        <label for="condition-gently">Gently Used</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="condition-good">
+                        <label for="condition-good">Good Condition</label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Apply Filters</button>
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;">Reset Filters</button>
+        </aside>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div class="shop-header">
+                <h2>All Products</h2>
+                <div class="sort-options">
+                    <span>Sort by:</span>
+                    <select>
+                        <option>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Most Popular</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-product-id="1">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1590004953397-6e5f059cdbb1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-badge">New</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Floral Summer Dress</h3>
+                        <p class="product-price">$12.99 <span class="product-original-price">$24.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 3-4Y</span>
+                            <span>Condition: Like New</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-product-id="2">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1503454532315-4de1d5e3eb05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-badge">Popular</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Dinosaur Hoodie</h3>
+                        <p class="product-price">$9.99 <span class="product-original-price">$19.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 5-6Y</span>
+                            <span>Condition: Gently Used</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-product-id="3">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Striped T-shirt Set</h3>
+                        <p class="product-price">$14.99 <span class="product-original-price">$29.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 2-3Y</span>
+                            <span>Condition: Like New</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-product-id="4">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1590005354167-6da97870c757?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-badge">Eco-Friendly</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Organic Cotton Romper</h3>
+                        <p class="product-price">$8.99 <span class="product-original-price">$17.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 12-18M</span>
+                            <span>Condition: Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-product-id="5">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Animal Print Pajamas</h3>
+                        <p class="product-price">$11.99 <span class="product-original-price">$22.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 4-5Y</span>
+                            <span>Condition: Like New</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-product-id="6">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1590004953397-6e5f059cdbb1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-badge">Sale</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Denim Overalls</h3>
+                        <p class="product-price">$15.99 <span class="product-original-price">$32.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 2T</span>
+                            <span>Condition: Gently Used</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-product-id="7">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1503454532315-4de1d5e3eb05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Party Dress with Bow</h3>
+                        <p class="product-price">$16.99 <span class="product-original-price">$34.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 3-4Y</span>
+                            <span>Condition: Like New</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-product-id="8">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');">
+                        <div class="product-badge">New</div>
+                        <div class="product-actions">
+                            <div class="action-btn"><i class="fas fa-heart"></i></div>
+                            <div class="action-btn"><i class="fas fa-eye"></i></div>
+                            <div class="action-btn"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Rainbow Sweater</h3>
+                        <p class="product-price">$13.99 <span class="product-original-price">$27.99</span></p>
+                        <div class="product-meta">
+                            <span>Size: 5-6Y</span>
+                            <span>Condition: Like New</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-btn"><i class="fas fa-chevron-left"></i></div>
+                <div class="pagination-btn active">1</div>
+                <div class="pagination-btn">2</div>
+                <div class="pagination-btn">3</div>
+                <div class="pagination-btn">4</div>
+                <div class="pagination-btn"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Studio Mungil</h3>
+                    <p>Making sustainable fashion accessible for all families. Quality pre-loved children's clothing that's good for your wallet and the planet.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="new-arrivals.html">New Arrivals</a></li>
+                        <li><a href="#">Baby (0-24M)</a></li>
+                        <li><a href="#">Toddlers (2-4Y)</a></li>
+                        <li><a href="#">Kids (5-8Y)</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Sell to Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Kids Street, Fashion City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> hello@studiomungil.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Studio Mungil. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Size selection
+            const sizeOptions = document.querySelectorAll('.size-option');
+            sizeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    sizeOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Color selection
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Add to cart functionality
+            const addToCartBtns = document.querySelectorAll('.action-btn .fa-shopping-cart');
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.product-card');
+                    const productTitle = productCard.querySelector('.product-title').textContent;
+                    alert(`Added "${productTitle}" to your cart!`);
+                });
+            });
+
+            // Wishlist functionality
+            const wishlistBtns = document.querySelectorAll('.action-btn .fa-heart');
+            wishlistBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.product-card');
+                    const productTitle = productCard.querySelector('.product-title').textContent;
+                    this.classList.toggle('fas');
+                    this.classList.toggle('far');
+                    if (this.classList.contains('fas')) {
+                        alert(`Added "${productTitle}" to your wishlist!`);
+                    } else {
+                        alert(`Removed "${productTitle}" from your wishlist!`);
+                    }
+                });
+            });
+
+            // Quick view functionality
+            const quickViewBtns = document.querySelectorAll('.action-btn .fa-eye');
+            quickViewBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const productCard = this.closest('.product-card');
+                    const productTitle = productCard.querySelector('.product-title').textContent;
+                    alert(`Quick view for "${productTitle}" would open here!`);
+                });
+            });
+
+            // Product card click
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const productTitle = this.querySelector('.product-title').textContent;
+                    // In a real implementation, this would navigate to the product detail page
+                    alert(`Navigating to product detail page for "${productTitle}"`);
+                });
+            });
+
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Thank you for subscribing with ${email}! You'll hear from us soon.`);
+                this.reset();
+            });
+
+            // Filter apply button
+            const applyFiltersBtn = document.querySelector('.filters-sidebar .btn-primary');
+            applyFiltersBtn.addEventListener('click', function() {
+                alert('Filters applied!');
+            });
+
+            // Reset filters button
+            const resetFiltersBtn = document.querySelector('.filters-sidebar .btn-secondary');
+            resetFiltersBtn.addEventListener('click', function() {
+                // Reset all checkboxes
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                // Reset size selection
+                sizeOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Reset color selection
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Reset price inputs
+                document.getElementById('price-min').value = '';
+                document.getElementById('price-max').value = '';
+                
+                alert('All filters have been reset!');
+            });
+        });
+    </script>
+</body>
+</html>
